@@ -1,0 +1,165 @@
+id,name,smae_subgroup_code,portion_quantity,portion_unit,net_weight_g,kcal,protein_g,fat_g,carbs_g,region,is_vegetarian,source_page
+1,Acelga picada cocida,VER,1/2,taza,72.0,19.0,1.9,0.1,3.9,general,1,14
+2,Brócoli cocido,VER,1/2,taza,92.0,26.0,2.7,0.4,4.6,general,1,14
+3,Calabacita alargada cruda,VER,1,pieza,91.0,21.0,1.6,0.1,3.4,general,1,14
+4,Cebolla blanca rebanada,VER,1/2,taza,58.0,23.0,0.6,0.1,5.4,general,1,14
+5,Champiñón cocido rebanado,VER,1/2,taza,70.0,18.0,2.5,0.2,2.8,general,1,14
+6,Chayote cocido picado,VER,1/2,taza,80.0,19.0,0.5,0.4,4.1,general,1,14
+7,Coliflor cocida,VER,1,taza,125.0,28.0,2.3,0.6,5.1,general,1,15
+8,Ejotes cocidos picados,VER,1/2,taza,63.0,22.0,1.2,0.2,4.9,general,1,16
+9,Espinaca cruda picada,VER,2,taza,120.0,28.0,3.4,0.4,4.4,general,1,16
+10,Jícama picada,VER,1/2,taza,60.0,23.0,0.4,0.1,5.3,general,1,17
+11,Jitomate bola,VER,1,pieza,108.0,19.0,1.0,0.2,4.2,general,1,17
+12,Lechuga,VER,3,taza,135.0,23.0,1.7,0.4,4.5,general,1,18
+13,Nopal cocido,VER,1,taza,149.0,22.0,2.0,0.1,4.9,general,1,18
+14,Pepino con cáscara rebanado,VER,1,taza,104.0,16.0,0.7,0.1,3.8,general,1,18
+15,Zanahoria picada cruda,VER,1/2,taza,64.0,26.0,0.6,0.2,4.3,general,1,19
+16,Col cruda picada,VER,2,taza,112.0,27.0,1.4,0.2,6.0,general,1,15
+17,Rábano crudo rebanado,VER,1,taza,104.0,17.0,0.7,0.1,3.5,yucateco,1,19
+18,Flor de calabaza cocida,VER,1,taza,134.0,20.0,1.4,0.2,4.4,general,1,16
+19,Tomate verde,VER,5,pieza,86.0,21.0,0.9,0.2,3.9,general,1,19
+20,Chile habanero,VER,5,pieza,67.0,25.0,1.5,0.5,3.6,yucateco,1,15
+21,Fresa entera,FRU,17,pieza mediana,204.0,65.0,1.4,0.6,15.7,general,1,21
+22,Guayaba,FRU,3,pieza,124.0,63.0,1.0,0.7,14.8,general,1,22
+23,Kiwi,FRU,1 1/2,pieza,114.0,69.0,1.2,0.6,16.6,general,1,23
+24,Mandarina,FRU,2,pieza,128.0,68.0,1.0,0.4,17.0,general,1,23
+25,Mango ataúlfo,FRU,1/2,pieza,62.0,40.0,0.3,0.2,10.5,general,1,23
+26,Manzana,FRU,1,pieza,106.0,55.0,0.3,0.2,14.7,general,1,23
+27,Melón picado,FRU,1,taza,160.0,54.0,1.3,0.3,13.1,general,1,24
+28,Naranja,FRU,2,pieza,152.0,72.0,1.4,0.2,18.0,general,1,24
+29,Papaya picada,FRU,1,taza,140.0,55.0,0.8,0.1,13.7,general,1,25
+30,Pera,FRU,1/2,pieza,81.0,47.0,0.3,0.1,12.5,general,1,26
+31,Piña picada,FRU,3/4,taza,124.0,62.0,0.7,0.1,16.2,general,1,26
+32,Plátano,FRU,1/2,pieza,54.0,48.0,0.6,0.2,12.4,general,1,26
+33,Sandía picada,FRU,1,taza,160.0,48.0,1.0,0.2,12.1,general,1,27
+34,Uva,FRU,18,pieza,86.0,61.0,0.6,0.5,15.3,general,1,28
+35,Toronja,FRU,1,pieza,162.0,54.0,0.9,0.2,13.7,general,1,28
+36,Mamey,FRU,1/3,pieza,85.0,58.0,1.4,0.5,13.7,yucateco,1,23
+37,Pitahaya,FRU,2,pieza,108.0,52.0,1.7,0.6,11.2,yucateco,1,26
+38,Guanábana,FRU,1,pieza chica,238.0,90.0,1.0,3.8,15.5,yucateco,1,22
+39,Chicozapote,FRU,1/2,pieza,75.0,62.0,0.3,0.8,14.9,yucateco,1,21
+40,Nanche agrio,FRU,45,pieza,122.0,66.0,1.3,1.6,13.9,yucateco,1,24
+41,Arroz cocido,CER_SG,1/4,taza,47.0,60.0,1.1,0.1,13.3,general,1,30
+42,Arroz integral cocido,CER_SG,1/3,taza,65.0,73.0,1.5,0.5,15.3,general,1,30
+43,Avena en hojuelas,CER_SG,1/2,taza,20.0,73.0,3.2,1.3,13.4,general,1,30
+44,Bolillo sin migajón,CER_SG,1/3,pieza,20.0,61.0,1.9,0.0,12.8,general,1,31
+45,Camote cocido,CER_SG,1/3,taza,69.0,73.0,1.1,0.2,16.8,yucateco,1,32
+46,Elote amarillo desgranado cocido,CER_SG,1/2,taza,83.0,66.0,2.3,0.4,16.2,general,1,34
+47,Espagueti cocido,CER_SG,1/3,taza,46.0,57.0,2.5,0.2,12.3,general,1,34
+48,Galletas Marías,CER_SG,5,galleta,19.0,69.0,1.3,1.3,13.8,general,1,35
+49,Galleta salada,CER_SG,4,pieza,16.0,69.0,1.4,2.1,11.2,general,1,35
+50,Pan de caja integral,CER_SG,1,rebanada,25.0,67.0,2.4,1.0,12.6,general,1,41
+51,Pan tostado,CER_SG,1,rebanada,15.0,64.0,1.6,1.2,11.8,general,1,42
+52,Papa cocida,CER_SG,1/2,pieza,68.0,59.0,1.3,0.1,13.7,general,1,42
+53,Pasta integral cocida,CER_SG,1/3,taza,46.0,57.0,2.5,0.3,12.3,general,1,43
+54,Tortilla de maíz,CER_SG,1,pieza,30.0,64.0,1.4,0.5,13.6,general,1,44
+55,Tostada de maíz horneada,CER_SG,2,pieza,20.0,73.0,2.0,1.3,16.0,general,1,44
+56,Quinoa,CER_SG,20,g,20.0,74.0,2.8,1.2,12.8,general,1,43
+57,Palomitas naturales,CER_SG,2 1/2,taza,18.0,70.0,3.5,0.0,14.0,general,1,40
+58,Amaranto tostado,CER_SG,1/4,taza,16.0,63.0,2.2,1.3,11.6,general,1,30
+59,Masa de maíz (Yucatán),CER_SG,40,g,40.0,69.0,1.8,0.5,14.6,yucateco,1,39
+60,Yuca,CER_SG,1/4,pieza,60.0,72.0,0.6,0.4,16.8,yucateco,1,44
+61,Cereal sin azúcar,CER_SG,1/2,taza,14.0,51.0,1.2,0.1,12.0,general,1,33
+62,Tortilla de harina,CER_CG,1,pieza,28.0,80.0,1.9,1.9,13.4,general,1,54
+63,Tostada,CER_CG,1 1/2,pieza,18.0,93.0,1.2,4.9,11.2,general,1,54
+64,Totopos de maíz,CER_CG,25,g,25.0,109.0,1.4,5.6,13.5,general,1,54
+65,Puré de papa,CER_CG,1/2,taza,105.0,119.0,2.0,4.4,17.5,general,1,53
+66,"Concha, pan dulce",CER_CG,1/3,pieza,21.0,87.0,2.3,3.7,11.1,general,1,46
+67,Galleta de avena,CER_CG,1,pieza,18.0,81.0,1.1,3.3,12.4,general,1,48
+68,Muffin integral,CER_CG,1/3,pieza,37.0,101.0,2.6,2.8,18.0,general,1,50
+69,Tamal de frijol,CER_CG,1/5,pieza,40.0,103.0,1.5,7.2,9.1,general,1,53
+70,Frijol cocido,LEG,1/2,taza,86.0,114.0,7.6,0.5,20.4,general,1,55
+71,Frijoles refritos,LEG,1/3,taza,75.0,95.0,4.1,4.1,11.3,general,1,55
+72,Lenteja cocida,LEG,1/2,taza,99.0,115.0,9.0,0.4,20.0,general,1,56
+73,Garbanzo cocido,LEG,1/2,taza,82.0,135.0,7.3,2.1,22.5,general,1,55
+74,Haba seca cocida,LEG,1/2,taza,85.0,94.0,6.5,0.3,16.7,general,1,55
+75,Alubia cocida,LEG,1/2,taza,90.0,124.0,8.7,0.3,22.5,general,1,55
+76,Soya texturizada,LEG,30,g,30.0,95.0,11.6,0.9,11.7,general,1,56
+77,Ibes cocidos,LEG,1/2,taza,85.0,105.0,5.8,0.3,20.1,yucateco,1,56
+78,Pechuga de pollo sin piel cocida,AOA_MB,30,g,30.0,48.0,8.7,1.2,0.0,general,0,64
+79,Atún en agua drenado,AOA_MB,1/3,lata,33.0,39.0,8.5,0.3,0.0,general,0,57
+80,Clara de huevo,AOA_MB,2,pieza,66.0,32.0,7.2,0.1,0.5,general,1,59
+81,Filete de pescado,AOA_MB,40,g,40.0,36.0,7.5,0.5,0.0,general,0,61
+82,Camarón cocido,AOA_MB,5,pieza,34.0,34.0,7.1,0.4,0.0,general,0,58
+83,Bistec de res,AOA_MB,30,g,30.0,36.0,7.2,0.8,0.0,general,0,58
+84,Queso cottage,AOA_MB,3,cucharada,48.0,43.0,6.6,0.9,1.7,general,1,66
+85,Requesón,AOA_MB,3,cucharada,36.0,25.0,4.3,2.3,1.1,general,1,66
+86,Pechuga de pavo,AOA_MB,1 1/2,rebanada,32.0,35.0,7.1,0.5,0.0,general,0,63
+87,Cazón,AOA_MB,60,g,32.0,42.0,6.8,1.4,0.0,yucateco,0,59
+88,Pulpo cocido,AOA_MB,25,g,25.0,41.0,7.5,0.5,1.1,yucateco,0,65
+89,Mero crudo fileteado,AOA_MB,40,g,40.0,34.0,7.7,0.3,0.0,yucateco,0,63
+90,Queso panela,AOA_B,40,g,40.0,58.0,6.1,2.8,2.0,general,1,72
+91,Queso fresco,AOA_B,40,g,40.0,58.0,6.1,2.8,2.0,general,1,72
+92,Carne molida de res,AOA_B,30,g,30.0,54.0,6.2,3.0,0.0,general,0,70
+93,Lomo de cerdo,AOA_B,40,g,40.0,56.0,7.9,2.5,0.0,yucateco,0,70
+94,Pierna de pollo sin piel cruda,AOA_B,1/3,pieza,43.0,52.0,8.7,1.6,0.0,general,0,72
+95,Salmón,AOA_B,30,g,30.0,55.0,6.0,3.2,0.0,general,0,72
+96,Jamón de pavo,AOA_B,2,rebanada,42.0,54.0,8.0,2.1,0.1,general,0,70
+97,Pavo,AOA_B,45,g,36.0,57.0,7.3,2.8,0.0,yucateco,0,71
+98,Tofu firme,AOA_B,40,g,40.0,58.0,6.3,3.5,1.7,general,1,73
+99,Muslo de pollo crudo sin piel,AOA_B,1/2,pieza,45.0,54.0,8.8,1.8,0.0,general,0,71
+100,Huevo entero cocido,AOA_M,1,pieza,44.0,68.0,5.5,4.7,0.5,general,1,75
+101,Huevo entero fresco,AOA_M,1,pieza,44.0,63.0,5.5,4.4,0.3,general,1,75
+102,Queso mozzarella semidescremado,AOA_M,30,g,30.0,76.0,7.3,4.8,0.8,general,1,76
+103,Sardinas en tomate,AOA_M,1,pieza,38.0,71.0,7.9,4.0,0.3,general,0,76
+104,Queso parmesano rallado,AOA_M,3 1/2,cucharada,18.0,75.0,6.7,5.0,0.9,general,1,76
+105,Salchicha de pavo,AOA_M,1,pieza,61.0,120.0,14.6,6.4,1.0,general,0,76
+106,Longaniza,AOA_M,45,g,44.0,78.0,7.3,5.2,0.0,yucateco,0,75
+107,Queso Oaxaca,AOA_A,30,g,30.0,95.0,7.7,6.6,0.9,general,1,82
+108,Queso manchego,AOA_A,25,g,25.0,102.0,6.1,8.1,1.2,general,1,82
+109,Queso edam (queso de bola),AOA_A,30,g,30.0,107.0,7.5,8.3,0.4,yucateco,1,81
+110,Queso cotija,AOA_A,30,g,30.0,87.0,8.5,10.0,0.4,general,1,81
+111,Salchicha,AOA_A,3/4,pieza,34.0,114.0,6.6,9.6,0.0,general,0,83
+112,Costilla de res,AOA_A,40,g,29.0,112.0,4.5,10.3,0.0,general,0,78
+113,Leche descremada,LEC_D,1,taza,245.0,86.0,8.4,0.4,11.9,general,1,85
+114,Yogur light,LEC_D,3/4,taza,180.0,95.0,6.4,0.0,15.9,general,1,86
+115,Leche descremada en polvo,LEC_D,4,cucharada,30.0,109.0,10.8,0.2,15.6,general,1,85
+116,Bebida de soya,LEC_D,1,taza,240.0,79.0,6.6,4.6,4.3,general,1,85
+117,Leche semidescremada,LEC_S,1,taza,233.0,116.0,7.7,4.4,11.2,general,1,87
+118,Leche evaporada semidescremada,LEC_S,1/2,taza,130.0,101.0,8.1,2.0,12.2,general,1,87
+119,Leche entera,LEC_E,1,taza,240.0,148.0,7.9,8.0,11.2,general,1,88
+120,Yogur natural,LEC_E,1,taza,227.0,139.0,7.9,7.4,10.6,general,1,89
+121,Leche evaporada,LEC_E,1/2,taza,120.0,150.0,7.5,7.5,11.3,general,1,88
+122,Jocoque,LEC_E,5,cucharada,75.0,126.0,7.0,9.6,2.9,general,1,88
+123,Leche con chocolate,LEC_A,1,taza,240.0,200.0,7.6,8.2,24.9,general,1,92
+124,Yogur de fruta,LEC_A,3/4,taza,180.0,201.0,8.5,3.2,33.9,general,1,94
+125,Helado de vainilla,LEC_A,3/4,taza,99.0,199.0,3.5,10.9,23.4,general,1,92
+126,Aceite de oliva,ACE_SP,1,cucharadita,5.0,44.0,0.0,5.0,0.0,general,1,95
+127,Aceite de canola,ACE_SP,1,cucharadita,5.0,44.0,0.0,5.0,0.0,general,1,95
+128,Aceite vegetal,ACE_SP,1,cucharadita,5.0,44.0,0.0,5.0,0.0,general,1,95
+129,Aguacate hass,ACE_SP,1/3,pieza,31.0,54.0,0.7,5.3,2.1,general,1,97
+130,Mantequilla,ACE_SP,1 1/2,cucharadita,6.0,47.0,0.1,5.3,0.0,general,1,99
+131,Mayonesa,ACE_SP,1,cucharadita,5.0,34.0,0.1,3.6,0.2,general,1,99
+132,Crema,ACE_SP,1,cucharada,15.0,43.0,0.0,3.2,2.1,general,1,98
+133,Queso crema,ACE_SP,1,cucharada,13.0,46.0,1.0,4.6,0.4,general,1,100
+134,Guacamole,ACE_SP,2,cucharada,28.0,46.0,1.0,3.7,2.7,general,1,99
+135,Aderezo vinagreta casera,ACE_SP,2,cucharadita,10.0,45.0,0.0,5.0,0.3,general,1,97
+136,Almendra,ACE_CP,10,pieza,12.0,66.0,2.7,6.6,0.5,general,1,101
+137,Cacahuate,ACE_CP,14,pieza,12.0,73.0,2.9,6.2,2.7,general,1,101
+138,Nuez,ACE_CP,3,pieza,9.0,67.0,0.9,7.0,1.3,general,1,103
+139,Pepita de calabaza limpia,ACE_CP,1.5,cucharada,15.0,79.0,5.0,6.4,2.0,yucateco,1,104
+140,Semilla de chía,ACE_CP,5,cucharadita,12.0,66.0,3.3,5.6,1.8,general,1,105
+141,Mantequilla de cacahuate,ACE_CP,2,cucharadita,11.0,63.0,2.6,5.3,2.3,general,1,102
+142,Pistache,ACE_CP,18,pieza,13.0,73.0,2.6,6.3,2.5,general,1,104
+143,Semilla de girasol,ACE_CP,4,cucharadita,12.0,69.0,2.7,6.0,2.1,general,1,105
+144,Chorizo,ACE_CP,15,g,15.0,64.0,3.5,5.6,0.0,general,0,102
+145,Azúcar blanca,AZU_SG,2,cucharadita,8.0,33.0,0.0,0.0,8.4,general,1,106
+146,Miel de abeja,AZU_SG,2,cucharadita,14.0,43.0,0.0,0.0,11.5,general,1,109
+147,Mermelada,AZU_SG,2 1/2,cucharadita,17.0,41.0,0.1,0.0,10.0,general,1,109
+148,Gelatina preparada,AZU_SG,4 1/2,cucharada,72.0,45.0,0.9,0.0,10.2,general,1,108
+149,Ate de guayaba,AZU_SG,13,g,13.0,41.0,0.4,0.1,9.8,general,1,106
+150,Jugo de frutas,AZU_SG,1/3,taza,80.0,40.0,0.0,0.0,10.0,general,1,108
+151,Chocolate amargo,AZU_CG,1/3,pieza,14.0,70.0,0.7,4.4,8.0,general,1,111
+152,Chocolate de leche,AZU_CG,2/3,pieza,17.0,88.0,1.3,4.9,9.8,general,1,112
+153,Flan casero,AZU_CG,1/5,taza,61.0,89.0,2.8,2.5,13.9,general,1,113
+154,Cocada,AZU_CG,3/4,pieza,21.0,92.0,5.3,5.3,12.8,yucateco,1,113
+155,Agua,LIB,1,taza,240.0,2.0,0.0,0.0,0.0,general,1,115
+156,Café sin azúcar,LIB,1,taza,240.0,5.0,0.3,0.0,0.9,general,1,116
+157,Achiote,LIB,1/4,cucharada,4.0,10.0,0.5,0.1,2.1,yucateco,1,115
+158,Limón,LIB,1/2,pieza,34.0,10.0,0.3,0.1,3.6,general,1,120
+159,Canela en polvo,LIB,1,cucharadita,2.0,5.0,0.1,0.1,1.6,general,1,116
+160,Orégano,LIB,1,cucharadita,2.0,6.0,0.2,0.2,1.3,general,1,121
+161,Gelatina de dieta,LIB,1/4,taza,60.0,4.0,0.6,0.0,0.4,general,1,119
+162,Jamaica,LIB,1,taza,1.0,1.0,0.0,0.0,0.2,general,1,120
+163,Vinagre de manzana,LIB,1,cucharadita,5.0,1.0,0.0,0.0,0.3,general,1,124
+164,Pimienta negra molida,LIB,1,cucharadita,2.0,5.0,0.2,0.1,1.3,general,1,122

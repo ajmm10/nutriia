@@ -1,0 +1,67 @@
+<?php
+
+return [
+    'accepted' => 'Debes aceptar :attribute.',
+    'after' => ':Attribute debe ser una fecha posterior a :date.',
+    'after_or_equal' => ':Attribute debe ser una fecha igual o posterior a :date.',
+    'array' => ':Attribute debe ser una lista.',
+    'before' => ':Attribute debe ser una fecha anterior a :date.',
+    'before_or_equal' => ':Attribute debe ser una fecha igual o anterior a :date.',
+    'between' => [
+        'array' => ':Attribute debe tener entre :min y :max elementos.',
+        'file' => ':Attribute debe pesar entre :min y :max kilobytes.',
+        'numeric' => ':Attribute debe estar entre :min y :max.',
+        'string' => ':Attribute debe tener entre :min y :max caracteres.',
+    ],
+    'boolean' => ':Attribute debe ser verdadero o falso.',
+    'confirmed' => 'La confirmación de :attribute no coincide.',
+    'current_password' => 'La contraseña no es correcta.',
+    'date' => ':Attribute no es una fecha válida.',
+    'decimal' => ':Attribute debe tener :decimal decimales.',
+    'distinct' => ':Attribute está repetido.',
+    'email' => ':Attribute debe ser un correo válido.',
+    'exists' => 'El valor de :attribute no es válido.',
+    'in' => 'El valor de :attribute no es válido.',
+    'integer' => ':Attribute debe ser un número entero.',
+    'lowercase' => ':Attribute debe estar en minúsculas.',
+    'max' => [
+        'array' => ':Attribute no debe tener más de :max elementos.',
+        'file' => ':Attribute no debe pesar más de :max kilobytes.',
+        'numeric' => ':Attribute no debe ser mayor que :max.',
+        'string' => ':Attribute no debe tener más de :max caracteres.',
+    ],
+    'min' => [
+        'array' => ':Attribute debe tener al menos :min elementos.',
+        'file' => ':Attribute debe pesar al menos :min kilobytes.',
+        'numeric' => ':Attribute debe ser al menos :min.',
+        'string' => ':Attribute debe tener al menos :min caracteres.',
+    ],
+    'numeric' => ':Attribute debe ser un número.',
+    'password' => [
+        'letters' => ':Attribute debe tener al menos una letra.',
+        'mixed' => ':Attribute debe tener mayúsculas y minúsculas.',
+        'numbers' => ':Attribute debe tener al menos un número.',
+        'symbols' => ':Attribute debe tener al menos un símbolo.',
+        'uncompromised' => 'Esta :attribute apareció en una filtración de datos. Elige otra.',
+    ],
+    'required' => ':Attribute es obligatorio.',
+    'required_if' => ':Attribute es obligatorio cuando :other es :value.',
+    'required_with' => ':Attribute es obligatorio cuando hay :values.',
+    'same' => ':Attribute y :other deben coincidir.',
+    'string' => ':Attribute debe ser texto.',
+    'unique' => 'Ya existe un registro con ese :attribute.',
+
+    'attributes' => [
+        'name' => 'nombre',
+        'email' => 'correo',
+        'password' => 'contraseña',
+        'current_password' => 'contraseña actual',
+        'password_confirmation' => 'confirmación de contraseña',
+        'code' => 'código',
+        'recovery_code' => 'código de recuperación',
+    ],
+
+    'values' => [
+        'formula' => ['manual' => 'captura manual'],
+    ],
+];
