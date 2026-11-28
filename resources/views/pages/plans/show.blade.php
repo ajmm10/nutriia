@@ -3,8 +3,11 @@
 use App\Models\NutritionPlan;
 use App\Models\Patient;
 use App\Models\SmaeSubgroup;
+use App\Models\Menu;
+use App\Nutrition\MenuBuilder;
 use App\Nutrition\PlanTotals;
 use Illuminate\Support\Facades\Gate;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -13,6 +16,9 @@ new #[Title('Plan de alimentación')] class extends Component {
 
     public NutritionPlan $plan;
 
+    /** Cada "Generar otro menú" pide la siguiente variante. */
+    public int $variant = 0;
+
     public function mount(Patient $patient, NutritionPlan $plan): void
     {
         abort_unless($plan->patient_id === $patient->id, 404);
@@ -20,6 +26,25 @@ new #[Title('Plan de alimentación')] class extends Component {
 
         $this->patient = $patient;
         $this->plan = $plan->load('equivalents');
+    }
+
+    /** Menú más reciente del plan, con sus platillos y alimentos. */
+    #[Computed]
+    public function menu(): ?Menu
+    {
+        return $this->plan->menus()->with('meals.items.food')->latest('id')->first();
+    }
+
+    /** "Crear menú de platillos" / "Generar otro menú": reemplaza el borrador anterior. */
+    public function buildMenu(): void
+    {
+        Gate::authorize('update', $this->plan);
+
+        if ($this->menu) {
+            $this->variant++;
+        }
+        MenuBuilder::createFor($this->plan, $this->variant);
+        unset($this->menu);
     }
 }; ?>
 
@@ -127,8 +152,40 @@ new #[Title('Plan de alimentación')] class extends Component {
         </section>
     @endif
 
-    <section class="rounded-xl border border-dashed border-zinc-300 p-4 dark:border-zinc-600">
-        <flux:heading>Menú con IA</flux:heading>
-        <flux:text class="mt-1 text-sm">En el sprint 4 la IA propondrá el menú a partir de este plan; tú lo revisas y lo apruebas.</flux:text>
+    <section class="rounded-xl border border-zinc-200 dark:border-zinc-700" data-test="menu-section">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-4">
+            <div>
+                <flux:heading size="lg">Menú de platillos</flux:heading>
+                <flux:text class="mt-1 text-sm">Platillos de Mérida armados con los equivalentes de este plan y el catálogo SMAE. Revísalo antes de entregarlo.</flux:text>
+            </div>
+            <flux:button size="sm" icon="arrow-path" wire:click="buildMenu" data-test="build-menu">
+                {{ $this->menu ? 'Generar otro menú' : 'Crear menú de platillos' }}
+            </flux:button>
+        </div>
+
+        @if ($this->menu)
+            <div class="grid gap-3 border-t border-zinc-200 p-4 sm:grid-cols-2 lg:grid-cols-3 dark:border-zinc-700">
+                @foreach ($this->menu->meals as $meal)
+                    <div wire:key="meal-{{ $meal->id }}" class="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-900">
+                        <div class="text-xs font-medium uppercase tracking-wide text-emerald-700 dark:text-emerald-300">{{ $meal->meal_time }}</div>
+                        <div class="mt-0.5 font-semibold">{{ $meal->dish_name }}</div>
+                        <ul class="mt-2 space-y-0.5 text-sm">
+                            @foreach ($meal->items as $item)
+                                <li class="flex justify-between gap-3">
+                                    <span>{{ $item->food->name }}</span>
+                                    <span class="whitespace-nowrap text-zinc-500">{{ $item->food->portionFor($item->equivalents) }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endforeach
+            </div>
+            <p class="border-t border-zinc-200 px-4 py-2 text-xs text-zinc-500 dark:border-zinc-700">
+                {{ $this->menu->status === 'approved' ? 'Aprobado' : 'Borrador' }} · generado el {{ $this->menu->created_at->translatedFormat('j M Y, H:i') }}.
+                Cada alimento cubre exactamente los equivalentes del plan.
+            </p>
+        @else
+            <p class="border-t border-zinc-200 p-4 text-sm text-zinc-500 dark:border-zinc-700">Aún no hay menú para este plan.</p>
+        @endif
     </section>
 </div>

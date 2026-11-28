@@ -109,4 +109,20 @@ class PlanPrintTest extends TestCase
     {
         $this->get(route('plans.print', [$this->patient, $this->plan]))->assertRedirect(route('login'));
     }
+
+    public function test_print_sheet_includes_the_menu_when_there_is_one(): void
+    {
+        $this->actingAs($this->user)->get(route('plans.print', [$this->patient, $this->plan]))->assertDontSee('Menú sugerido');
+
+        \App\Nutrition\MenuBuilder::createFor($this->plan);
+        $menu = $this->plan->menus()->with('meals.items.food')->firstOrFail();
+        $item = $menu->meals->first()->items->first();
+
+        $this->actingAs($this->user)
+            ->get(route('plans.print', [$this->patient, $this->plan]))
+            ->assertOk()
+            ->assertSee('Menú sugerido')
+            ->assertSee($menu->meals->first()->dish_name)
+            ->assertSee($item->food->name.' ('.$item->food->portionFor($item->equivalents).')');
+    }
 }

@@ -4,6 +4,8 @@ use App\Models\NutritionPlan;
 use App\Models\Patient;
 use App\Models\SmaeSubgroup;
 use App\Nutrition\EnergyCalculator;
+use App\Nutrition\EquivalentSuggester;
+use App\Nutrition\MenuBuilder;
 use App\Nutrition\PlanTotals;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -227,8 +229,47 @@ new #[Title('Plan de alimentación')] class extends Component {
         $this->grid = $grid;
     }
 
-    public function save(): void
+    /**
+     * Botón "Sugerir equivalentes": reparte la meta de kcal y macros entre los tiempos de comida
+     * (cálculo determinista, sin IA). Reemplaza lo capturado; el nutriólogo lo ajusta después.
+     */
+    public function suggestEquivalents(): void
     {
+        $this->resetErrorBag('grid');
+
+        if ($this->target === null) {
+            $this->addError('grid', 'Primero calcula la meta de energía: se necesitan peso y talla, o el GEB manual.');
+
+            return;
+        }
+        if (abs($this->pctSum - 100) > 0.05) {
+            $this->addError('grid', "Para sugerir, proteínas, lípidos e hidratos deben sumar 100 % (ahora suman {$this->pctSum} %).");
+
+            return;
+        }
+
+        $this->grid = EquivalentSuggester::suggest(
+            $this->target,
+            (float) $this->protein_pct,
+            (float) $this->fat_pct,
+            (float) $this->carbs_pct,
+            $this->mealTimes,
+            $this->subgroups,
+            (bool) $this->patient->is_vegetarian,
+        );
+        unset($this->totals);
+    }
+
+    /**
+     * Guarda el plan. Con $withMenu ("Crear plan con platillos") también arma un menú de platillos
+     * como borrador; si la tabla está vacía, primero sugiere los equivalentes.
+     */
+    public function save(bool $withMenu = false): void
+    {
+        if ($withMenu && $this->namedGrid() === []) {
+            $this->suggestEquivalents();
+        }
+
         try {
             $this->validatePlan();
         } catch (ValidationException $e) {
@@ -277,8 +318,12 @@ new #[Title('Plan de alimentación')] class extends Component {
             return $plan;
         });
 
+        if ($withMenu) {
+            MenuBuilder::createFor($plan);
+        }
+
         $this->dispatch('plan-progress:done',
-            message: 'Plan guardado: '.number_format($plan->target_kcal).' kcal',
+            message: ($withMenu ? 'Plan y menú listos: ' : 'Plan guardado: ').number_format($plan->target_kcal).' kcal',
             url: route('plans.show', [$this->patient, $plan]),
         );
     }
@@ -414,9 +459,12 @@ new #[Title('Plan de alimentación')] class extends Component {
         <section class="rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <flux:heading size="lg">3. Equivalentes del SMAE por tiempo de comida</flux:heading>
-                <flux:button size="sm" variant="ghost" icon="plus" wire:click="addMealTime">Tiempo de comida</flux:button>
+                <div class="flex flex-wrap gap-2">
+                    <flux:button size="sm" icon="sparkles" wire:click="suggestEquivalents" data-test="suggest-equivalents">Sugerir equivalentes</flux:button>
+                    <flux:button size="sm" variant="ghost" icon="plus" wire:click="addMealTime">Tiempo de comida</flux:button>
+                </div>
             </div>
-            <flux:text class="mt-1 text-sm">Captura en múltiplos de 0.5. Las sumas se calculan con el aporte promedio de la tabla 2 del SMAE.</flux:text>
+            <flux:text class="mt-1 text-sm">Captura en múltiplos de 0.5, o usa «Sugerir equivalentes» para partir de una propuesta calculada con tu meta y ajustarla. Las sumas usan el aporte promedio de la tabla 2 del SMAE.</flux:text>
             @error('grid') <p class="mt-2 text-sm text-red-600">{{ $message }}</p> @enderror
 
             <div class="mt-4 overflow-x-auto">
@@ -496,6 +544,11 @@ new #[Title('Plan de alimentación')] class extends Component {
             <flux:button variant="primary" type="submit" data-test="save-plan"
                 x-on:click="$dispatch('plan-progress:start', { tipo: 'plan' })">
                 Guardar plan
+            </flux:button>
+            <flux:button type="button" icon="cake" data-test="save-plan-with-menu"
+                x-on:click="$dispatch('plan-progress:start', { tipo: 'platillos' })"
+                wire:click="save(true)">
+                Crear plan con platillos
             </flux:button>
             <flux:button variant="ghost" :href="route('patients.show', $patient)" wire:navigate>Cancelar</flux:button>
         </div>

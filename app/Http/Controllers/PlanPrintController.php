@@ -46,6 +46,7 @@ class PlanPrintController extends Controller
             'measurements' => $measurements,
             'excluded' => $patient->excludedFoods()->orderBy('name')->get(),
             'examples' => $this->examples($patient, $codes, $subgroups),
+            'menu' => $plan->menus()->with('meals.items.food')->latest('id')->first(),
         ]);
     }
 

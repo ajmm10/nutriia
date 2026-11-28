@@ -151,6 +151,24 @@
             </p>
         </section>
 
+        @if ($menu)
+            <section data-test="print-menu">
+                <h2>Menú sugerido</h2>
+                <table>
+                    <tbody>
+                        @foreach ($menu->meals as $meal)
+                            <tr>
+                                <td style="width: 26%"><strong>{{ $meal->meal_time }}</strong><br><span class="muted">{{ $meal->dish_name }}</span></td>
+                                <td>
+                                    {{ $meal->items->map(fn ($i) => $i->food->name.' ('.$i->food->portionFor($i->equivalents).')')->implode(' · ') }}
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </section>
+        @endif
+
         <section>
             <h2>Lista de intercambio: 1 equivalente es…</h2>
             <p class="muted" style="margin-top:0">Puedes cambiar un alimento por otro del mismo grupo en la misma cantidad de equivalentes.</p>

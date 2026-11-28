@@ -25,6 +25,16 @@ export const PROCESOS = {
             { texto: 'Verificando que el plan cuadre con la meta', ms: 600 },
         ],
     },
+    platillos: {
+        titulo: 'Armando el plan con platillos',
+        exito: 'Plan y menú listos',
+        pasos: [
+            { texto: 'Guardando el plan por equivalentes', ms: 700 },
+            { texto: 'Eligiendo platillos de Mérida que cubren cada tiempo de comida', ms: 900, espera: true },
+            { texto: 'Completando con alimentos del SMAE y respetando exclusiones', ms: 700 },
+            { texto: 'Verificando que el menú sume lo mismo que el plan', ms: 600 },
+        ],
+    },
     menu: {
         titulo: 'Preparando el menú con IA',
         exito: 'Menú listo para tu revisión',
