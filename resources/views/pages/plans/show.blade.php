@@ -4,6 +4,8 @@ use App\Models\NutritionPlan;
 use App\Models\Patient;
 use App\Models\SmaeSubgroup;
 use App\Models\Menu;
+use App\Nutrition\Ai\AiMenuException;
+use App\Nutrition\Ai\AiMenuGenerator;
 use App\Nutrition\MenuBuilder;
 use App\Nutrition\PlanTotals;
 use Illuminate\Support\Facades\Gate;
@@ -28,23 +30,61 @@ new #[Title('Plan de alimentación')] class extends Component {
         $this->plan = $plan->load('equivalents');
     }
 
-    /** Menú más reciente del plan, con sus platillos y alimentos. */
+    /** Menú destacado: el aprobado más reciente; si no hay, el borrador más reciente. */
     #[Computed]
     public function menu(): ?Menu
     {
-        return $this->plan->menus()->with('meals.items.food')->latest('id')->first();
+        return $this->plan->menus()->with('meals.items.food')->where('status', 'approved')->latest('approved_at')->latest('id')->first()
+            ?? $this->plan->menus()->with('meals.items.food')->latest('id')->first();
     }
 
-    /** "Crear menú de platillos" / "Generar otro menú": reemplaza el borrador anterior. */
+    /** Todos los menús del plan (IA y platillos), del más reciente al más antiguo. */
+    #[Computed]
+    public function menus()
+    {
+        return $this->plan->menus()->latest('id')->get();
+    }
+
+    /** "Crear menú de platillos" / "Generar otro menú": reemplaza solo el borrador de platillos anterior. */
     public function buildMenu(): void
     {
         Gate::authorize('update', $this->plan);
 
-        if ($this->menu) {
+        if ($this->plan->menus()->where('origin', 'auto')->exists()) {
             $this->variant++;
         }
         MenuBuilder::createFor($this->plan, $this->variant);
-        unset($this->menu);
+        unset($this->menu, $this->menus);
+    }
+
+    /** "Proponer menú con IA": la IA sugiere, el sistema valida y el nutriólogo revisa antes de aprobar. */
+    public function proposeAiMenu(AiMenuGenerator $generator): void
+    {
+        Gate::authorize('update', $this->plan);
+        set_time_limit(120);
+
+        try {
+            $result = $generator->generate($this->plan);
+        } catch (AiMenuException $e) {
+            $this->dispatch('plan-progress:error', message: $e->getMessage());
+
+            return;
+        }
+
+        if (! $result->valid) {
+            $errors = array_slice($result->errors, 0, 3);
+            $more = count($result->errors) - count($errors);
+            $this->dispatch('plan-progress:error', message: 'La IA no logró un menú que cumpla con el plan, ni después de corregirlo. No se guardó nada; intenta de nuevo o usa el menú de platillos. '
+                .'Detalle: '.implode(' · ', $errors).($more > 0 ? " (y {$more} más)" : ''));
+
+            return;
+        }
+
+        unset($this->menu, $this->menus);
+        $this->dispatch('plan-progress:done',
+            message: 'Menú listo para tu revisión',
+            url: route('menus.review', [$this->patient, $this->plan, $result->menu]),
+        );
     }
 }; ?>
 
@@ -153,37 +193,79 @@ new #[Title('Plan de alimentación')] class extends Component {
     @endif
 
     <section class="rounded-xl border border-zinc-200 dark:border-zinc-700" data-test="menu-section">
-        <div class="flex flex-wrap items-center justify-between gap-2 p-4">
-            <div>
-                <flux:heading size="lg">Menú de platillos</flux:heading>
-                <flux:text class="mt-1 text-sm">Platillos de Mérida armados con los equivalentes de este plan y el catálogo SMAE. Revísalo antes de entregarlo.</flux:text>
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4">
+            <div class="min-w-0">
+                <flux:heading size="lg">Menús</flux:heading>
+                <flux:text class="mt-1 text-sm">Crea un menú de platillos de Mérida con reglas fijas, o pide a la IA que proponga uno. Tú lo revisas y lo apruebas.</flux:text>
             </div>
-            <flux:button size="sm" icon="arrow-path" wire:click="buildMenu" data-test="build-menu">
-                {{ $this->menu ? 'Generar otro menú' : 'Crear menú de platillos' }}
-            </flux:button>
+            <div class="flex flex-wrap gap-2">
+                <flux:button size="sm" icon="arrow-path" wire:click="buildMenu" data-test="build-menu">
+                    {{ $this->menus->contains('origin', 'auto') ? 'Generar otro menú de platillos' : 'Crear menú de platillos' }}
+                </flux:button>
+                <flux:button size="sm" variant="primary" icon="sparkles"
+                    x-on:click="$dispatch('plan-progress:start', { tipo: 'menu' })"
+                    wire:click="proposeAiMenu" wire:loading.attr="disabled" wire:target="proposeAiMenu"
+                    data-test="propose-ai-menu">
+                    Proponer menú con IA
+                </flux:button>
+            </div>
         </div>
 
         @if ($this->menu)
-            <div class="grid gap-3 border-t border-zinc-200 p-4 sm:grid-cols-2 lg:grid-cols-3 dark:border-zinc-700">
-                @foreach ($this->menu->meals as $meal)
-                    <div wire:key="meal-{{ $meal->id }}" class="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-900">
-                        <div class="text-xs font-medium uppercase tracking-wide text-emerald-700 dark:text-emerald-300">{{ $meal->meal_time }}</div>
-                        <div class="mt-0.5 font-semibold">{{ $meal->dish_name }}</div>
-                        <ul class="mt-2 space-y-0.5 text-sm">
-                            @foreach ($meal->items as $item)
-                                <li class="flex justify-between gap-3">
-                                    <span>{{ $item->food->name }}</span>
-                                    <span class="whitespace-nowrap text-zinc-500">{{ $item->food->portionFor($item->equivalents) }}</span>
-                                </li>
-                            @endforeach
-                        </ul>
+            @php $featured = $this->menu; @endphp
+            <div class="border-t border-zinc-200 p-4 dark:border-zinc-700" data-test="featured-menu">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <flux:heading>{{ $featured->origin === 'ai' ? 'Menú con IA' : 'Menú de platillos' }}</flux:heading>
+                        <flux:badge size="sm" :color="$featured->status === 'approved' ? 'green' : 'amber'">{{ $featured->status === 'approved' ? 'Aprobado' : 'Borrador' }}</flux:badge>
                     </div>
-                @endforeach
+                    <flux:link :href="route('menus.review', [$patient, $plan, $featured])" wire:navigate class="text-sm">
+                        {{ $featured->status === 'approved' ? 'Ver' : 'Revisar y aprobar' }} →
+                    </flux:link>
+                </div>
+                <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($featured->meals as $meal)
+                        <div wire:key="meal-{{ $meal->id }}" class="min-w-0 rounded-lg bg-zinc-50 p-3 dark:bg-zinc-900">
+                            <div class="text-xs font-medium uppercase tracking-wide text-emerald-700 dark:text-emerald-300">{{ $meal->meal_time }}</div>
+                            <div class="mt-0.5 break-words font-semibold">{{ $meal->dish_name }}</div>
+                            <ul class="mt-2 space-y-0.5 text-sm">
+                                @foreach ($meal->items as $item)
+                                    <li class="flex justify-between gap-3">
+                                        <span class="min-w-0 break-words">{{ $item->food->name }}</span>
+                                        <span class="whitespace-nowrap text-zinc-500">{{ $item->food->portionFor($item->equivalents) }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endforeach
+                </div>
+                <p class="mt-3 text-xs text-zinc-500">Cada alimento cubre exactamente los equivalentes del plan.</p>
             </div>
-            <p class="border-t border-zinc-200 px-4 py-2 text-xs text-zinc-500 dark:border-zinc-700">
-                {{ $this->menu->status === 'approved' ? 'Aprobado' : 'Borrador' }} · generado el {{ $this->menu->created_at->translatedFormat('j M Y, H:i') }}.
-                Cada alimento cubre exactamente los equivalentes del plan.
-            </p>
+
+            <div class="overflow-x-auto border-t border-zinc-200 dark:border-zinc-700">
+                <table class="min-w-full text-sm" data-test="menu-list">
+                    <thead class="bg-zinc-50 text-left text-xs text-zinc-500 dark:bg-zinc-900">
+                        <tr>
+                            <th class="px-4 py-2">Origen</th>
+                            <th class="px-3 py-2">Estado</th>
+                            <th class="px-3 py-2">Fecha</th>
+                            <th class="px-4 py-2 text-right"><span class="sr-only">Acciones</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-100 dark:divide-zinc-700/60">
+                        @foreach ($this->menus as $row)
+                            <tr wire:key="menu-row-{{ $row->id }}">
+                                <td class="px-4 py-2">{{ $row->origin === 'ai' ? 'IA' : 'Platillos' }}</td>
+                                <td class="px-3 py-2">{{ $row->status === 'approved' ? 'Aprobado' : 'Borrador' }}</td>
+                                <td class="whitespace-nowrap px-3 py-2 text-zinc-500">{{ ($row->approved_at ?? $row->created_at)->translatedFormat('j M Y, H:i') }}</td>
+                                <td class="px-4 py-2 text-right">
+                                    <flux:link :href="route('menus.review', [$patient, $plan, $row])" wire:navigate>Revisar</flux:link>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         @else
             <p class="border-t border-zinc-200 p-4 text-sm text-zinc-500 dark:border-zinc-700">Aún no hay menú para este plan.</p>
         @endif

@@ -34,7 +34,7 @@ class AnthropicProvider implements MenuProvider
         private readonly string $model,
         private readonly int $maxTokens = 8000,
         private readonly int $timeout = 90,
-        private readonly bool $fallbacks = true,
+        private readonly bool $fallbacks = false,
     ) {
         if (trim($apiKey) === '') {
             throw new AiMenuException('Falta configurar la llave de la API de IA (ANTHROPIC_API_KEY) en el servidor.');

@@ -25,6 +25,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::livewire('pacientes/{patient}/planes/nuevo', 'pages::plans.form')->name('plans.create');
         Route::livewire('pacientes/{patient}/planes/{plan}', 'pages::plans.show')->name('plans.show');
         Route::get('pacientes/{patient}/planes/{plan}/imprimir', PlanPrintController::class)->name('plans.print');
+
+        // Fase 2 — Revisar, ajustar y aprobar un menú (de IA o de platillos).
+        // Scoped binding: el plan debe ser del paciente y el menú del plan; si no, 404.
+        Route::livewire('pacientes/{patient}/planes/{plan}/menus/{menu}', 'pages::menus.review')->name('menus.review');
     });
 });
 

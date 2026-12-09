@@ -46,7 +46,9 @@ class PlanPrintController extends Controller
             'measurements' => $measurements,
             'excluded' => $patient->excludedFoods()->orderBy('name')->get(),
             'examples' => $this->examples($patient, $codes, $subgroups),
-            'menu' => $plan->menus()->with('meals.items.food')->latest('id')->first(),
+            // El aprobado más reciente; si no hay, el borrador más reciente (con la nota "Borrador, sin aprobar").
+            'menu' => $plan->menus()->with('meals.items.food')->where('status', 'approved')->latest('approved_at')->latest('id')->first()
+                ?? $plan->menus()->with('meals.items.food')->latest('id')->first(),
         ]);
     }
 

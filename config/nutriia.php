@@ -17,9 +17,13 @@ return [
 
     'anthropic_model' => env('NUTRIIA_AI_MODEL', 'claude-sonnet-5-5'),
 
-    // Si el modelo rechaza la petición por sus filtros de seguridad, la API la reintenta
-    // en un modelo de respaldo (parámetro "fallbacks"). Se puede apagar si da problemas.
-    'anthropic_fallbacks' => (bool) env('NUTRIIA_AI_FALLBACKS', true),
+    // Modelo de respaldo (parámetro "fallbacks" de Anthropic, en beta): si el modelo rechaza la
+    // petición por sus filtros de seguridad, la API la reintenta en otro modelo dentro de la misma
+    // llamada. Apagado por defecto. Para activarlo, en el .env del servidor:
+    //     NUTRIIA_AI_FALLBACKS=true
+    // (envía "fallbacks": "default" y el encabezado anthropic-beta: server-side-fallback-2026-07-01).
+    // Si la API responde 400 con esto activado, vuelve a ponerlo en false.
+    'anthropic_fallbacks' => (bool) env('NUTRIIA_AI_FALLBACKS', false),
 
     'max_tokens' => 8000,
 

@@ -68,7 +68,7 @@ class AiMenuGenerator
                 (string) config('nutriia.anthropic_model'),
                 (int) config('nutriia.max_tokens', 8000),
                 (int) config('nutriia.timeout', 90),
-                (bool) config('nutriia.anthropic_fallbacks', true),
+                (bool) config('nutriia.anthropic_fallbacks', false),
             ),
             'simulated' => new SimulatedProvider($validator, (bool) config('nutriia.simulated_fail_first', false)),
             default => throw new AiMenuException('El proveedor de IA configurado (NUTRIIA_AI_PROVIDER) no es válido.'),

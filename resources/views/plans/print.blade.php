@@ -153,7 +153,11 @@
 
         @if ($menu)
             <section data-test="print-menu">
-                <h2>Menú sugerido</h2>
+                <h2>Menú sugerido
+                    @if ($menu->status !== 'approved')
+                        <span data-test="print-menu-draft" style="margin-left:.5rem; padding:.1rem .5rem; border:1px solid #d97706; border-radius:999px; color:#b45309; font-size:.75rem; font-weight:600; vertical-align:middle">Borrador, sin aprobar</span>
+                    @endif
+                </h2>
                 <table>
                     <tbody>
                         @foreach ($menu->meals as $meal)

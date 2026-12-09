@@ -104,7 +104,7 @@ class MenuBuilder
         return ['meals' => $meals, 'warnings' => $warnings];
     }
 
-    /** Genera el menú de un plan y lo guarda como borrador (reemplaza el borrador anterior del mismo plan). */
+    /** Genera el menú de un plan y lo guarda como borrador (reemplaza el borrador de platillos anterior del mismo plan). */
     public static function createFor(NutritionPlan $plan, int $variant = 0): Menu
     {
         $patient = $plan->patient;
@@ -118,7 +118,8 @@ class MenuBuilder
         );
 
         return DB::transaction(function () use ($plan, $built) {
-            $plan->menus()->where('status', 'draft')->get()->each->delete();
+            // Solo reemplaza sus propios borradores: nunca los de IA ni los aprobados.
+            $plan->menus()->where('origin', 'auto')->where('status', 'draft')->get()->each->delete();
 
             $menu = $plan->menus()->create(['origin' => 'auto', 'status' => 'draft']);
             foreach ($built['meals'] as $order => $meal) {
