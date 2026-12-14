@@ -17,6 +17,18 @@
             <directory>app</directory>
         </include>
     </source>
+    <!--
+        Base de datos de las pruebas: por defecto SQLite en memoria (no necesita nada instalado).
+
+        Para correrlas contra MySQL, sin editar este archivo: PHPUnit no reemplaza las variables que
+        ya existen en la terminal. Crea una base VACÍA y exclusiva (las pruebas la borran):
+
+            mysql -u root -p -e "CREATE DATABASE nutriia_test"
+            DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3306 DB_DATABASE=nutriia_test \
+            DB_USERNAME=root DB_PASSWORD=tu_password php artisan test
+
+        Nunca apuntes DB_DATABASE a la base de desarrollo ni a la de producción.
+    -->
     <php>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>

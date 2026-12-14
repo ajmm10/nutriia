@@ -11,6 +11,9 @@
 return [
 
     // 'simulated' (sin internet, para desarrollo y pruebas) o 'anthropic'.
+    // Proxies de confianza delante de la app ("*" en Railway) para que las URL salgan con https.
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     'ai_provider' => env('NUTRIIA_AI_PROVIDER', 'simulated'),
 
     'anthropic_key' => env('ANTHROPIC_API_KEY'),

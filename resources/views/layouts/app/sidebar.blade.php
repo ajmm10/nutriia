@@ -18,6 +18,9 @@
                     <flux:sidebar.item icon="users" :href="route('patients.index')" :current="request()->routeIs('patients.*', 'consultations.*', 'plans.*', 'menus.*')" wire:navigate>
                         Pacientes
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="chart-bar" :href="route('metrics.index')" :current="request()->routeIs('metrics.index')" wire:navigate>
+                        Métricas
+                    </flux:sidebar.item>
                     <flux:sidebar.item icon="identification" :href="route('professional.edit')" :current="request()->routeIs('professional.edit')" wire:navigate>
                         Perfil profesional
                     </flux:sidebar.item>

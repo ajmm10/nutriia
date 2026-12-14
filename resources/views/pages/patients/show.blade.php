@@ -333,6 +333,9 @@ new #[Title('Expediente')] class extends Component {
                                 @endforeach
                             </ul>
                         @endif
+                        @if (mb_strlen($foodSearch) >= 2 && ! $foodId && $this->foodResults->isEmpty())
+                            <p class="mt-1 text-sm text-zinc-500">Ningún alimento coincide (o ya está excluido).</p>
+                        @endif
                         @error('foodId') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <flux:select wire:model="reason" label="Motivo">

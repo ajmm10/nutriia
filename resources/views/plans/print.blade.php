@@ -202,7 +202,7 @@
         <div class="firma"><div>{{ $nutritionist->name }}{{ $nutritionist->professional_license ? ' · Céd. '.$nutritionist->professional_license : '' }}</div></div>
 
         <footer>
-            Porciones según el Sistema Mexicano de Alimentos Equivalentes (SMAE, 4.ª ed.). Plan elaborado y aprobado por tu nutriólogo con apoyo de NutriIA.
+            Porciones según el Sistema Mexicano de Alimentos Equivalentes (SMAE, 4.ª ed.). Plan elaborado por tu nutriólogo con apoyo de NutriIA.
             Este documento contiene datos personales de salud: guárdalo en un lugar seguro.
         </footer>
     </main>

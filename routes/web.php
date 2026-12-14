@@ -10,6 +10,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
     Route::livewire('perfil-profesional', 'pages::profile.professional')->name('professional.edit');
 
+    // Fase 3 — Métricas del piloto (solo los datos del nutriólogo en sesión).
+    Route::livewire('metricas', 'pages::metrics.index')->name('metrics.index');
+
     // Sprint 2 — Pacientes, expediente, consultas y mediciones.
     // {patient} se resuelve con el global scope: el paciente de otro nutriólogo da 404.
     Route::livewire('pacientes', 'pages::patients.index')->name('patients.index');

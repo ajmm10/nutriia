@@ -34,7 +34,8 @@ return new class extends Migration
             $table->decimal('equivalents', 4, 1);
             $table->unsignedTinyInteger('meal_order')->default(0);
 
-            $table->unique(['nutrition_plan_id', 'meal_time', 'smae_subgroup_code']);
+            // Nombre corto: el automático pasa de 64 caracteres y MySQL lo rechaza.
+            $table->unique(['nutrition_plan_id', 'meal_time', 'smae_subgroup_code'], 'plan_equivalents_unico');
         });
     }
 

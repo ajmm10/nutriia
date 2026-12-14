@@ -161,7 +161,11 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Registro público: apagado en producción salvo que NUTRIIA_REGISTRO_PUBLICO=true. Las cuentas del
+        // piloto se crean con `php artisan nutriia:crear-nutriologo`.
+        ...(filter_var(env('NUTRIIA_REGISTRO_PUBLICO', env('APP_ENV', 'production') !== 'production'), FILTER_VALIDATE_BOOL)
+            ? [Features::registration()]
+            : []),
         Features::resetPasswords(),
         Features::emailVerification(),
         Features::twoFactorAuthentication([

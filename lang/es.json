@@ -133,5 +133,16 @@
     "Next": "Siguiente",
     "Go to page :page": "Ir a la página :page",
     "&laquo; Previous": "&laquo; Anterior",
-    "Next &raquo;": "Siguiente &raquo;"
+    "Next &raquo;": "Siguiente &raquo;",
+    "Toggle sidebar": "Mostrar u ocultar el menú",
+    "Toggle password visibility": "Mostrar u ocultar la contraseña",
+    "Close modal": "Cerrar ventana",
+    "Copy to clipboard": "Copiar",
+    "Clear input": "Borrar texto",
+    "Search...": "Buscar…",
+    "Choose file": "Elegir archivo",
+    "Choose files": "Elegir archivos",
+    "No file chosen": "Ningún archivo elegido",
+    "files": "archivos",
+    "Character {current} of {total}": "Carácter {current} de {total}"
 }

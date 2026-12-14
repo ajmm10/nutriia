@@ -146,7 +146,6 @@ new #[Title('Consulta')] class extends Component {
             <div class="sm:col-span-2">
                 <flux:textarea wire:model="notes" label="Notas de la consulta" rows="5"
                     placeholder="Cómo le fue con el plan, apego, síntomas, cambios en actividad física…" />
-                <flux:text class="mt-1 text-xs">En el sprint 4 la IA propondrá un resumen de estas notas; tú lo apruebas.</flux:text>
             </div>
         </section>
 

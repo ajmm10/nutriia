@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 /**
@@ -152,7 +153,11 @@ class AiMenuGenerator
                 $e->response->status() >= 500 => 'El servicio de IA no está disponible en este momento. Intenta de nuevo más tarde.',
                 default => 'El servicio de IA no aceptó la solicitud (error '.$e->response->status().'). Intenta de nuevo o avisa al administrador.',
             },
-            default => tap('Ocurrió un error inesperado al generar el menú con IA. Intenta de nuevo.', fn () => report($e)),
+            // Solo tipo y lugar: el mensaje de la excepción podría traer datos del paciente.
+            default => tap('Ocurrió un error inesperado al generar el menú con IA. Intenta de nuevo.', fn () => Log::error('Error inesperado al generar el menú con IA', [
+                'tipo' => $e::class,
+                'archivo' => $e->getFile().':'.$e->getLine(),
+            ])),
         };
     }
 }
