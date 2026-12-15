@@ -8,6 +8,7 @@ use App\Models\Measurement;
 use App\Models\NutritionPlan;
 use App\Models\Patient;
 use App\Models\User;
+use App\Nutrition\MenuBuilder;
 use Database\Seeders\FoodSeeder;
 use Database\Seeders\SmaeSubgroupSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -114,7 +115,7 @@ class PlanPrintTest extends TestCase
     {
         $this->actingAs($this->user)->get(route('plans.print', [$this->patient, $this->plan]))->assertDontSee('Menú sugerido');
 
-        \App\Nutrition\MenuBuilder::createFor($this->plan);
+        MenuBuilder::createFor($this->plan);
         $menu = $this->plan->menus()->with('meals.items.food')->firstOrFail();
         $item = $menu->meals->first()->items->first();
 

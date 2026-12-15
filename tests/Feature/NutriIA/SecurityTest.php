@@ -58,6 +58,7 @@ class SecurityTest extends TestCase
         };
 
         try {
+            $this->env('NUTRIIA_REGISTRO_PUBLICO', null);
             $this->assertNotContains(Features::registration(), $features('production'));
             $this->assertContains(Features::registration(), $features('local'));
 

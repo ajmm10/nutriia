@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -16,7 +17,7 @@ class ExampleTest extends TestCase
 
     public function test_home_redirects_users_to_dashboard(): void
     {
-        $this->actingAs(\App\Models\User::factory()->create())
+        $this->actingAs(User::factory()->create())
             ->get(route('home'))
             ->assertRedirect(route('dashboard'));
     }

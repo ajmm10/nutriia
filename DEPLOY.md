@@ -30,12 +30,13 @@ Necesitas PHP 8.4, Composer, Node 22 o superior y Git.
    git commit -m "Versión para publicar"
    ```
 
-3. Crea un repositorio **privado** y vacío en [github.com/new](https://github.com/new) y sube el código:
+3. Sube tus cambios al repositorio **privado** [ajmm10/nutriia](https://github.com/ajmm10/nutriia), que ya está creado y conectado como `origin`:
 
    ```bash
-   git remote add origin https://github.com/TU_USUARIO/nutriia.git
-   git push -u origin master
+   git push
    ```
+
+   En la pestaña **Actions** del repositorio, espera a que la ejecución `tests` termine en verde antes de publicar.
 
 4. Genera la clave de la aplicación y guárdala para las variables de entorno:
 

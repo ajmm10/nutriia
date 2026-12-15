@@ -40,6 +40,7 @@ class Measurement extends Model
         if (! $this->weight_kg || ! $this->height_cm) {
             return null;
         }
+
         // kg × 10 000 / cm² evita el error de punto flotante de dividir entre 100:
         // 80 / 1.6² da 31.2499…, y desde PHP 8.4 round() lo deja en 31.2 en lugar de 31.3.
         return round($this->weight_kg * 10000 / ($this->height_cm * $this->height_cm), 1);
